@@ -60,7 +60,7 @@
     "@types/ioredis-mock": "^8.2.7",
     "@types/mocha": "^10.0.10",
     "@types/node": "^22.20.7",
-    "chai": "^4.5.0",
+    "chai": "^6.0.0",
     "eslint-plugin-perfectionist": "^5.11.0",
     "knip": "^6.34.0",
     "lefthook": "^2.2.2",
