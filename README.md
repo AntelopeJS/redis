@@ -58,11 +58,13 @@ export default defineConfig({
 });
 ```
 
-| Key           | Description                                                                                                                                                       |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `url`         | Redis connection URL. Optional. Without it, the client uses the options below, or `localhost:6379`.                                                               |
-| `useMock`     | Serves an in-memory [`ioredis-mock`](https://github.com/stipsan/ioredis-mock) client instead of connecting, and ignores every other key. For tests only.          |
-| any other key | Passed to the client as [`ioredis` options](https://github.com/redis/ioredis#connect-to-redis), such as `host`, `port`, `password`, `db`, `tls` or `lazyConnect`. |
+| Key            | Description                                                                                                                                                       |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `url`          | Redis connection URL. Optional. Without it, the client uses the options below, or `localhost:6379`.                                                               |
+| `useMock`      | Serves an in-memory [`ioredis-mock`](https://github.com/stipsan/ioredis-mock) client instead of connecting, and ignores every other key. For tests only.          |
+| `protocol`     | RESP version. Defaults to `3`, which needs a server that knows the `HELLO` command: set `2` for a server that rejects it.                                         |
+| `replyMapping` | Ignored. The client always returns `"legacy"` reply shapes, the shapes the interface's `Redis` type describes.                                                    |
+| any other key  | Passed to the client as [`ioredis` options](https://github.com/redis/ioredis#connect-to-redis), such as `host`, `port`, `password`, `db`, `tls` or `lazyConnect`. |
 
 The module creates the client when it starts, and quits it when it stops. With `lazyConnect: true`, the module waits for the connection before it serves the client. Every `error` event of that client, such as a refused connection or an `EPIPE` on shutdown, goes to the AntelopeJS logger as a warning on the `redis` channel.
 
@@ -110,8 +112,8 @@ For distributed jobs, add `@antelopejs/interface-redis-scheduler` and read its [
 | Package                                 | Supported | Tested with |
 | --------------------------------------- | --------- | ----------- |
 | `@antelopejs/interface-core`            | `~0.5.1`  | `0.5.4`     |
-| `@antelopejs/interface-redis`           | `~0.0.10` | `0.0.12`    |
-| `@antelopejs/interface-redis-scheduler` | `~0.0.12` | `0.0.14`    |
+| `@antelopejs/interface-redis`           | `~0.1.0`  | `0.1.0`     |
+| `@antelopejs/interface-redis-scheduler` | `~0.1.0`  | `0.1.0`     |
 
 <!-- antelopejs-docs-compat:end -->
 
