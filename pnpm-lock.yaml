@@ -15,8 +15,8 @@ importers:
         specifier: ~0.1.0
         version: 0.1.0(@antelopejs/interface-core@0.5.4)
       '@antelopejs/interface-redis-scheduler':
-        specifier: ~0.0.12
-        version: 0.0.14(@antelopejs/interface-core@0.5.4)(@antelopejs/interface-redis@0.1.0(@antelopejs/interface-core@0.5.4))
+        specifier: ~0.1.0
+        version: 0.1.0(@antelopejs/interface-core@0.5.4)(@antelopejs/interface-redis@0.1.0(@antelopejs/interface-core@0.5.4))
       ioredis:
         specifier: ^6.1.1
         version: 6.1.1
@@ -107,11 +107,11 @@ packages:
   '@antelopejs/interface-core@0.5.4':
     resolution: {integrity: sha512-5IzF8eGvXugI5KNHj2q+ux3J5AE09Sagul4Sl1k2FFRlfm7WSRE1uzmjL8CT2cqJvWExqW6SGX17InOddI/t/g==}
 
-  '@antelopejs/interface-redis-scheduler@0.0.14':
-    resolution: {integrity: sha512-Igle7FoYLe8Q4/vuJ3RS/BLz9UmUH/e0CgUZJGsBglB5dExHd8yKR1uwW2WOA5AGEguACx5Ft14jYzC3ahFu2A==}
+  '@antelopejs/interface-redis-scheduler@0.1.0':
+    resolution: {integrity: sha512-+5o23VYUdSawEGzVFCmPdaxHAM/suKFktATzAjGQCi1S2Iy+oxGCr8TtIaQcNDjETJWSVQ3WeVeYYorkGqVZ/A==}
     peerDependencies:
       '@antelopejs/interface-core': ~0.5.1
-      '@antelopejs/interface-redis': ~0.0.10
+      '@antelopejs/interface-redis': ~0.1.0
 
   '@antelopejs/interface-redis@0.1.0':
     resolution: {integrity: sha512-FOVf+XNSe3Xr+KlE6AnQJxckNM2JiGQSurp2/fNKNKCsMEXCCyjENzcyP2dhJItMF40k5ktCjzs/g1yyTThdAg==}
@@ -2552,7 +2552,7 @@ snapshots:
     dependencies:
       reflect-metadata: 0.2.2
 
-  '@antelopejs/interface-redis-scheduler@0.0.14(@antelopejs/interface-core@0.5.4)(@antelopejs/interface-redis@0.1.0(@antelopejs/interface-core@0.5.4))':
+  '@antelopejs/interface-redis-scheduler@0.1.0(@antelopejs/interface-core@0.5.4)(@antelopejs/interface-redis@0.1.0(@antelopejs/interface-core@0.5.4))':
     dependencies:
       '@antelopejs/interface-core': 0.5.4
       '@antelopejs/interface-redis': 0.1.0(@antelopejs/interface-core@0.5.4)
