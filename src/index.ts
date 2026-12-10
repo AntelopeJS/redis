@@ -4,7 +4,7 @@ import { internal } from "@antelopejs/interface-redis";
 
 const Logger = new Logging.Channel("redis");
 
-export interface RedisConfig extends RedisOptions {
+export interface RedisConfig extends Omit<RedisOptions, "replyMapping"> {
   url?: string;
   useMock?: boolean;
 }
@@ -48,12 +48,7 @@ async function createRedisClient(config: RedisConfig): Promise<Redis> {
     const { default: RedisMock } = await import("ioredis-mock");
     return new RedisMock({ lazyConnect: true });
   }
-  const { url, useMock: _, ...options } = config;
-  if (!url) {
-    return new Redis(options);
-  }
-  if (Object.keys(options).length === 0) {
-    return new Redis(url);
-  }
-  return new Redis(url, options);
+  const { url, useMock: _, ...rest } = config;
+  const options = { ...rest, replyMapping: "legacy" } satisfies RedisOptions;
+  return url ? new Redis(url, options) : new Redis(options);
 }
