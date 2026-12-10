@@ -43,7 +43,7 @@ export default defineConfig({
       source: {
         type: "package",
         package: "@antelopejs/redis",
-        version: "~1.1.1",
+        version: "~1.2.0",
       },
       config: {
         url: "redis://localhost:6379",

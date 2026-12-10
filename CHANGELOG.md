@@ -1,5 +1,50 @@
 # Changelog
 
+## v1.2.0
+
+[compare changes](https://github.com/AntelopeJS/redis/compare/v1.1.3...v1.2.0)
+
+### 🚀 Enhancements
+
+- Promote work/2026-12-10-the-seven-dms-skills-ship-in-antelopejs-6b53b435 to main ([#103](https://github.com/AntelopeJS/redis/pull/103))
+
+### 📦 Build
+
+- **deps:** Bump tooling-configs to 0.10.7 and enforce a 24h release age ([#75](https://github.com/AntelopeJS/redis/pull/75))
+- **ci:** Sync tooling-configs 0.10.12 ([#83](https://github.com/AntelopeJS/redis/pull/83))
+- **deps:** Move @antelopejs/tooling-configs to 0.10.14 ([#86](https://github.com/AntelopeJS/redis/pull/86))
+- **deps:** Move @antelopejs/tooling-configs to 0.10.15 ([#87](https://github.com/AntelopeJS/redis/pull/87))
+- **deps:** Move tooling-configs to 0.10.18 and core to 1.25 ([#91](https://github.com/AntelopeJS/redis/pull/91))
+
+### 🏡 Chore
+
+- **deps:** Update dependency @types/ioredis-mock to v8.2.8 ([#73](https://github.com/AntelopeJS/redis/pull/73))
+- **deps:** Update dependency oxlint-tsgolint to v7.0.2008 ([#74](https://github.com/AntelopeJS/redis/pull/74))
+- **deps:** Update dependency rimraf to v6.1.4 ([#76](https://github.com/AntelopeJS/redis/pull/76))
+- **deps:** Update antelopejs tooling configs ([#77](https://github.com/AntelopeJS/redis/pull/77))
+- **deps:** Update dependency @antelopejs/core to ~1.24.0 ([#78](https://github.com/AntelopeJS/redis/pull/78))
+- **deps:** Align playground @types/node with the root major ([#80](https://github.com/AntelopeJS/redis/pull/80))
+- **deps:** Update dependency @antelopejs/core to v1.24.9 ([#81](https://github.com/AntelopeJS/redis/pull/81))
+- **deps:** Update non-major dependencies ([#85](https://github.com/AntelopeJS/redis/pull/85))
+- **deps:** Update dependency @antelopejs/core to v1.24.12 ([#88](https://github.com/AntelopeJS/redis/pull/88))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.10.16 ([#84](https://github.com/AntelopeJS/redis/pull/84))
+- **deps:** Update dependency @types/node to ^22.20.7 ([#90](https://github.com/AntelopeJS/redis/pull/90))
+- **deps:** Update dependency @types/chai to v5 ([#92](https://github.com/AntelopeJS/redis/pull/92))
+- **deps:** Update dependency chai to v6 ([#93](https://github.com/AntelopeJS/redis/pull/93))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.10.19 ([#89](https://github.com/AntelopeJS/redis/pull/89))
+- **deps:** Update antelopejs packages ([#94](https://github.com/AntelopeJS/redis/pull/94))
+- **deps:** Update antelopejs packages ([#95](https://github.com/AntelopeJS/redis/pull/95))
+- **deps:** Update antelopejs tooling configs ([#96](https://github.com/AntelopeJS/redis/pull/96))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.10.22 ([#97](https://github.com/AntelopeJS/redis/pull/97))
+- **deps:** Update non-major dependencies ([#98](https://github.com/AntelopeJS/redis/pull/98))
+- **deps:** Update dependency @antelopejs/core to v1.25.4 ([#99](https://github.com/AntelopeJS/redis/pull/99))
+- **deps:** Update dependency @antelopejs/core to v1.25.5 ([#101](https://github.com/AntelopeJS/redis/pull/101))
+- **deps:** Update dependency @antelopejs/tooling-configs to ~0.11.0 ([#100](https://github.com/AntelopeJS/redis/pull/100))
+
+### ❤️ Contributors
+
+- Antony Rizzitelli
+
 ## v1.1.3
 
 [compare changes](https://github.com/AntelopeJS/redis/compare/v1.1.2...v1.1.3)
