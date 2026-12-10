@@ -12,11 +12,11 @@ importers:
         specifier: ~0.5.1
         version: 0.5.4
       '@antelopejs/interface-redis':
-        specifier: 0.0.13-next.96.g40692d8
-        version: 0.0.13-next.96.g40692d8(@antelopejs/interface-core@0.5.4)
+        specifier: ~0.1.0
+        version: 0.1.0(@antelopejs/interface-core@0.5.4)
       '@antelopejs/interface-redis-scheduler':
         specifier: ~0.0.12
-        version: 0.0.14(@antelopejs/interface-core@0.5.4)(@antelopejs/interface-redis@0.0.13-next.96.g40692d8(@antelopejs/interface-core@0.5.4))
+        version: 0.0.14(@antelopejs/interface-core@0.5.4)(@antelopejs/interface-redis@0.1.0(@antelopejs/interface-core@0.5.4))
       ioredis:
         specifier: ^6.1.1
         version: 6.1.1
@@ -113,8 +113,8 @@ packages:
       '@antelopejs/interface-core': ~0.5.1
       '@antelopejs/interface-redis': ~0.0.10
 
-  '@antelopejs/interface-redis@0.0.13-next.96.g40692d8':
-    resolution: {integrity: sha512-ra/9hq8veuKLdb8M+tpfHo4dLTuOASifOVi7tYTGuhKxpWXntPejA0z4rE7iUt6sbGDIYmMq2znEOesp9x37pQ==}
+  '@antelopejs/interface-redis@0.1.0':
+    resolution: {integrity: sha512-FOVf+XNSe3Xr+KlE6AnQJxckNM2JiGQSurp2/fNKNKCsMEXCCyjENzcyP2dhJItMF40k5ktCjzs/g1yyTThdAg==}
     peerDependencies:
       '@antelopejs/interface-core': ~0.5.1
 
@@ -2552,12 +2552,12 @@ snapshots:
     dependencies:
       reflect-metadata: 0.2.2
 
-  '@antelopejs/interface-redis-scheduler@0.0.14(@antelopejs/interface-core@0.5.4)(@antelopejs/interface-redis@0.0.13-next.96.g40692d8(@antelopejs/interface-core@0.5.4))':
+  '@antelopejs/interface-redis-scheduler@0.0.14(@antelopejs/interface-core@0.5.4)(@antelopejs/interface-redis@0.1.0(@antelopejs/interface-core@0.5.4))':
     dependencies:
       '@antelopejs/interface-core': 0.5.4
-      '@antelopejs/interface-redis': 0.0.13-next.96.g40692d8(@antelopejs/interface-core@0.5.4)
+      '@antelopejs/interface-redis': 0.1.0(@antelopejs/interface-core@0.5.4)
 
-  '@antelopejs/interface-redis@0.0.13-next.96.g40692d8(@antelopejs/interface-core@0.5.4)':
+  '@antelopejs/interface-redis@0.1.0(@antelopejs/interface-core@0.5.4)':
     dependencies:
       '@antelopejs/interface-core': 0.5.4
       ioredis: 6.1.1
