@@ -49,8 +49,8 @@
   },
   "dependencies": {
     "@antelopejs/interface-core": "~0.5.1",
-    "@antelopejs/interface-redis": "0.0.13-next.96.g40692d8",
-    "@antelopejs/interface-redis-scheduler": "~0.0.12",
+    "@antelopejs/interface-redis": "~0.1.0",
+    "@antelopejs/interface-redis-scheduler": "~0.1.0",
     "ioredis": "^6.1.1",
     "ioredis-mock": "^9.0.0"
   },
