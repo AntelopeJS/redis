@@ -111,7 +111,7 @@ For distributed jobs, add `@antelopejs/interface-redis-scheduler` and read its [
 
 | Package                                 | Supported | Tested with |
 | --------------------------------------- | --------- | ----------- |
-| `@antelopejs/interface-core`            | `~0.5.1`  | `0.5.4`     |
+| `@antelopejs/interface-core`            | `~0.5.1`  | `0.5.5`     |
 | `@antelopejs/interface-redis`           | `~0.1.0`  | `0.1.0`     |
 | `@antelopejs/interface-redis-scheduler` | `~0.1.0`  | `0.1.0`     |
 
