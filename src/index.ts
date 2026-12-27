@@ -4,6 +4,7 @@ import { internal } from "@antelopejs/interface-redis";
 
 const Logger = new Logging.Channel("redis");
 const QUIT_TIMEOUT_MS = 5000;
+const URL_REPLY_MAPPING = /([?&])replyMapping=[^&]*/g;
 
 export interface RedisConfig extends Omit<RedisOptions, "replyMapping"> {
   url?: string;
@@ -58,5 +59,7 @@ async function createRedisClient(config: RedisConfig): Promise<Redis> {
   }
   const { url, useMock: _, ...rest } = config;
   const options = { ...rest, replyMapping: "legacy" } satisfies RedisOptions;
-  return url ? new Redis(url, options) : new Redis(options);
+  return url
+    ? new Redis(url.replace(URL_REPLY_MAPPING, "$1"), options)
+    : new Redis(options);
 }
