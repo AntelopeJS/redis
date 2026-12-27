@@ -58,15 +58,15 @@ export default defineConfig({
 });
 ```
 
-| Key            | Description                                                                                                                                                       |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `url`          | Redis connection URL. Optional. Without it, the client uses the options below, or `localhost:6379`.                                                               |
-| `useMock`      | Serves an in-memory [`ioredis-mock`](https://github.com/stipsan/ioredis-mock) client instead of connecting, and ignores every other key. For tests only.          |
-| `protocol`     | RESP version. Defaults to `3`, which needs a server that knows the `HELLO` command: set `2` for a server that rejects it.                                         |
-| `replyMapping` | Ignored. The client always returns `"legacy"` reply shapes, the shapes the interface's `Redis` type describes.                                                    |
-| any other key  | Passed to the client as [`ioredis` options](https://github.com/redis/ioredis#connect-to-redis), such as `host`, `port`, `password`, `db`, `tls` or `lazyConnect`. |
+| Key            | Description                                                                                                                                                                   |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `url`          | Redis connection URL. Optional. A setting it carries, such as the port or `?db=1`, wins over the same key below. Without it, the client uses those keys, or `localhost:6379`. |
+| `useMock`      | Serves an in-memory [`ioredis-mock`](https://github.com/stipsan/ioredis-mock) client instead of connecting, and ignores every other key. For tests only.                      |
+| `protocol`     | RESP version. Defaults to `3`. The client falls back to `2` by itself on a server that rejects `HELLO`.                                                                       |
+| `replyMapping` | Ignored, here and in the `url` query. The client always returns `"legacy"` reply shapes, the shapes the interface's `Redis` type describes.                                   |
+| any other key  | Passed to the client as [`ioredis` options](https://github.com/redis/ioredis#connect-to-redis), such as `host`, `port`, `password`, `db`, `tls` or `lazyConnect`.             |
 
-The module creates the client when it starts, and quits it when it stops. With `lazyConnect: true`, the module waits for the connection before it serves the client. Every `error` event of that client, such as a refused connection or an `EPIPE` on shutdown, goes to the AntelopeJS logger as a warning on the `redis` channel.
+The module creates the client when it starts, and quits it when it stops. When `QUIT` gets no answer within 5 seconds, such as while the server is down, the module closes the connection and the pending commands fail. With `lazyConnect: true`, the module waits for the connection before it serves the client. Every `error` event of that client, such as a refused connection or an `EPIPE` on shutdown, goes to the AntelopeJS logger as a warning on the `redis` channel.
 
 ## Quick start
 

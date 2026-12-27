@@ -3,6 +3,8 @@ import { Logging } from "@antelopejs/interface-core/logging";
 import { internal } from "@antelopejs/interface-redis";
 
 const Logger = new Logging.Channel("redis");
+const QUIT_TIMEOUT_MS = 5000;
+const URL_REPLY_MAPPING = /([?&])replyMapping=[^&]*/g;
 
 export interface RedisConfig extends Omit<RedisOptions, "replyMapping"> {
   url?: string;
@@ -39,8 +41,15 @@ export async function stop(): Promise<void> {
     return;
   }
   startedClient = undefined;
-  await client.quit();
   void internal.UnsetClient();
+  await closeClient(client);
+}
+
+async function closeClient(client: Redis): Promise<void> {
+  const disconnect = (): void => client.disconnect();
+  const deadline = setTimeout(disconnect, QUIT_TIMEOUT_MS);
+  await client.quit().catch(disconnect);
+  clearTimeout(deadline);
 }
 
 async function createRedisClient(config: RedisConfig): Promise<Redis> {
@@ -50,5 +59,7 @@ async function createRedisClient(config: RedisConfig): Promise<Redis> {
   }
   const { url, useMock: _, ...rest } = config;
   const options = { ...rest, replyMapping: "legacy" } satisfies RedisOptions;
-  return url ? new Redis(url, options) : new Redis(options);
+  return url
+    ? new Redis(url.replace(URL_REPLY_MAPPING, "$1"), options)
+    : new Redis(options);
 }
