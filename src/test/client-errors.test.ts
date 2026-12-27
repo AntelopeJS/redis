@@ -75,11 +75,12 @@ describe("Client errors", () => {
     assert(codes.includes("ECONNREFUSED"));
   });
 
-  it("keeps GetClient pending after stop until the next start serves a new client", async () => {
+  it("keeps GetClient pending from the call to stop until the next start serves a new client", async () => {
     const stopped = await GetClient();
-    await stop();
-
+    const stopping = stop();
     const next = GetClient();
+    await stopping;
+
     assert.strictEqual(await settlesWithin(next, PENDING_WINDOW_MS), false);
 
     construct({ useMock: true });

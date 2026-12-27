@@ -39,8 +39,8 @@ export async function stop(): Promise<void> {
     return;
   }
   startedClient = undefined;
-  await client.quit();
   void internal.UnsetClient();
+  await client.quit();
 }
 
 async function createRedisClient(config: RedisConfig): Promise<Redis> {
