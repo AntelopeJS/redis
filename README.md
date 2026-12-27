@@ -66,7 +66,7 @@ export default defineConfig({
 | `replyMapping` | Ignored. The client always returns `"legacy"` reply shapes, the shapes the interface's `Redis` type describes.                                                    |
 | any other key  | Passed to the client as [`ioredis` options](https://github.com/redis/ioredis#connect-to-redis), such as `host`, `port`, `password`, `db`, `tls` or `lazyConnect`. |
 
-The module creates the client when it starts, and quits it when it stops. With `lazyConnect: true`, the module waits for the connection before it serves the client. Every `error` event of that client, such as a refused connection or an `EPIPE` on shutdown, goes to the AntelopeJS logger as a warning on the `redis` channel.
+The module creates the client when it starts, and quits it when it stops. When `QUIT` gets no answer within 5 seconds, such as while the server is down, the module closes the connection and the pending commands fail. With `lazyConnect: true`, the module waits for the connection before it serves the client. Every `error` event of that client, such as a refused connection or an `EPIPE` on shutdown, goes to the AntelopeJS logger as a warning on the `redis` channel.
 
 ## Quick start
 

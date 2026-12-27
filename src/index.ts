@@ -3,6 +3,7 @@ import { Logging } from "@antelopejs/interface-core/logging";
 import { internal } from "@antelopejs/interface-redis";
 
 const Logger = new Logging.Channel("redis");
+const QUIT_TIMEOUT_MS = 5000;
 
 export interface RedisConfig extends Omit<RedisOptions, "replyMapping"> {
   url?: string;
@@ -40,7 +41,14 @@ export async function stop(): Promise<void> {
   }
   startedClient = undefined;
   void internal.UnsetClient();
-  await client.quit();
+  await closeClient(client);
+}
+
+async function closeClient(client: Redis): Promise<void> {
+  const disconnect = (): void => client.disconnect();
+  const deadline = setTimeout(disconnect, QUIT_TIMEOUT_MS);
+  await client.quit().catch(disconnect);
+  clearTimeout(deadline);
 }
 
 async function createRedisClient(config: RedisConfig): Promise<Redis> {
