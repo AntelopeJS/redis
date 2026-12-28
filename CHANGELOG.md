@@ -1,5 +1,32 @@
 # Changelog
 
+## v1.3.0
+
+[compare changes](https://github.com/AntelopeJS/redis/compare/v1.2.0...v1.3.0)
+
+### 🩹 Fixes
+
+- Stop with the server down, and three other client defects ([#116](https://github.com/AntelopeJS/redis/pull/116))
+- **deps:** Move to interface-redis 0.2 ([#117](https://github.com/AntelopeJS/redis/pull/117))
+
+### 🏡 Chore
+
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.11.7 ([#105](https://github.com/AntelopeJS/redis/pull/105))
+- **deps:** Update dependency @antelopejs/core to ~1.26.0 ([#106](https://github.com/AntelopeJS/redis/pull/106))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.11.8 ([#107](https://github.com/AntelopeJS/redis/pull/107))
+- **deps:** Update antelopejs packages ([#108](https://github.com/AntelopeJS/redis/pull/108))
+- **deps:** Update dependency @types/node to ^22.20.8 ([#109](https://github.com/AntelopeJS/redis/pull/109))
+- **deps:** Update non-major dependencies ([#110](https://github.com/AntelopeJS/redis/pull/110))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.11.12 ([#111](https://github.com/AntelopeJS/redis/pull/111))
+- **deps:** Update antelopejs packages ([#112](https://github.com/AntelopeJS/redis/pull/112))
+- **deps:** Update dependency @antelopejs/tooling-configs to ~0.12.0 ([#113](https://github.com/AntelopeJS/redis/pull/113))
+- **deps:** Update antelopejs packages ([#114](https://github.com/AntelopeJS/redis/pull/114))
+- **deps:** Update antelopejs packages ([#115](https://github.com/AntelopeJS/redis/pull/115))
+
+### ❤️ Contributors
+
+- Antony Rizzitelli
+
 ## v1.2.0
 
 [compare changes](https://github.com/AntelopeJS/redis/compare/v1.1.3...v1.2.0)
