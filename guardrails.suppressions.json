@@ -1,7 +1,5 @@
 {
-  "rules": {
-    "import/no-extraneous-dependencies": 0
-  },
+  "rules": {},
   "tsExpectError": 0,
   "tsIgnore": 0,
   "safety": 0,

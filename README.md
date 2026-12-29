@@ -12,8 +12,6 @@
 
 </div>
 
-The Redis module of AntelopeJS. It connects one shared [`ioredis`](https://github.com/redis/ioredis) client and serves it to the Redis and Redis Scheduler interfaces.
-
 ## Interfaces
 
 | Interface                                                                                          | Documentation                                                                          |
@@ -97,12 +95,8 @@ subscriber.on("error", (error) => Logger.Warn(error));
 await subscriber.connect();
 ```
 
-For distributed jobs, add `@antelopejs/interface-redis-scheduler` and read its [documentation](https://interfaces.antelopejs.com/docs/redis-scheduler/introduction).
-
 ## Documentation
 
-- [Redis](https://interfaces.antelopejs.com/docs/redis/introduction) documents the `@antelopejs/interface-redis` contract that this module implements.
-- [Redis Scheduler](https://interfaces.antelopejs.com/docs/redis-scheduler/introduction) documents the `@antelopejs/interface-redis-scheduler` contract that this module implements.
 - [Configuration](https://framework.antelopejs.com/docs/concepts/configuration) documents module sources, `config` blocks and config variables in `antelope.config.ts`.
 
 ## Compatibility
@@ -130,7 +124,7 @@ pnpm knip
 pnpm test           # build, then ajs module test with ioredis-mock
 ```
 
-The tests need no Redis server. Read the [contribution guidelines](CONTRIBUTING.md) before you open a pull request.
+The tests need no Redis server. Read the [contribution guidelines](https://github.com/AntelopeJS/.github/blob/main/CONTRIBUTING.md) before you open a pull request.
 
 ## Part of AntelopeJS
 

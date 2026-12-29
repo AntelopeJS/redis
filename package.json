@@ -30,7 +30,6 @@
     "build": "rimraf dist && tsc",
     "dev": "ajs project run -w -p playground --inspect",
     "format": "oxfmt .",
-    "lint:fix": "oxlint --fix",
     "lint": "oxlint",
     "prepack": "pnpm run build",
     "release": "pnpm run typecheck && pnpm run lint && pnpm run test && pnpm run prepack && release-it",
@@ -57,7 +56,6 @@
   "devDependencies": {
     "@antelopejs/core": "~1.27.0",
     "@antelopejs/tooling-configs": "~0.13.0",
-    "@types/chai": "^5.0.0",
     "@types/ioredis-mock": "^8.2.7",
     "@types/mocha": "^10.0.10",
     "@types/node": "^22.20.8",
