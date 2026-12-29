@@ -12,7 +12,7 @@ The ioredis implementation of `@antelopejs/interface-redis` and `@antelopejs/int
 
 - Every `@antelopejs/*` range stops below the next minor of its floor: `>=0.5.1 <0.6.0` on a 0.x package, `~1.23.3` on a 1.x one. The `dependency:ranges` step of `pnpm run checks` enforces it in every tracked `package.json`, and `pnpm run sync` regenerates the compatibility tables in `README.md` and `playground/README.md` from those ranges.
 - `ioredis-mock` is a runtime dependency, not a devDependency, because `useMock` loads it from the published module.
-- `chai` stays in devDependencies although no source imports it: the compiled conformance suites inside the interface packages `require("chai")` from this module's `node_modules`. knip also ignores `@types/chai` and `@types/mocha`, which no source uses either.
+- `chai` stays in devDependencies although no source imports it: the compiled conformance suites inside the interface packages `require("chai")` from this module's `node_modules`. knip also ignores `@types/mocha`, which no source uses either.
 
 ## Tests
 

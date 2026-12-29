@@ -34,26 +34,16 @@ describe("The served client", () => {
     await start();
   });
 
-  it("is closed by stop while commands wait for an unreachable server", async () => {
+  it("is closed by stop while commands wait for an unreachable server", async function () {
+    this.timeout(STOP_DEADLINE_MS);
     await stop();
     construct({ url: UNREACHABLE_URL });
     await start();
     const client = await GetClient();
     const queued = assert.rejects(client.get("key"));
 
-    let deadline: NodeJS.Timeout | undefined;
-    const settled = await Promise.race([
-      stop().then(() => true),
-      new Promise<boolean>((resolve) => {
-        deadline = setTimeout(() => resolve(false), STOP_DEADLINE_MS);
-      }),
-    ]);
-    clearTimeout(deadline);
-    if (!settled) {
-      client.disconnect();
-    }
+    await stop();
 
-    assert.strictEqual(settled, true);
     assert.strictEqual(client.status, "end");
     await queued;
   });
