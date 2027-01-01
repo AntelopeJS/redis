@@ -29,6 +29,9 @@ jobs:
         docs
         playground/README.md
       docs-typescript-project: docs/tsconfig.json
+      services-compose-file: .github/compose.yml
+      extra-commands: |
+        if [ "${RUNNER_OS:-}" != Windows ]; then pnpm run test:redis; fi
       renovate-sync: false
       test-job: true
       nightly: ${{ inputs.nightly == true }}

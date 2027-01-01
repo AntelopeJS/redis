@@ -2,6 +2,7 @@ import assert from "node:assert";
 import * as net from "node:net";
 
 import { construct, start, stop } from "../index";
+import { projectConfig } from "./project-config";
 
 const TEST_HOST = "127.0.0.1";
 const TEST_PORT = 26390;
@@ -29,7 +30,7 @@ describe("A module whose start failed", () => {
 
   after(async () => {
     await new Promise((resolve) => server.close(resolve));
-    construct({ useMock: true });
+    construct(projectConfig);
     await start();
   });
 

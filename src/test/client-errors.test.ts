@@ -7,6 +7,7 @@ import logListener, {
 import { GetClient } from "@antelopejs/interface-redis";
 
 import { construct, start, stop } from "../index";
+import { projectConfig } from "./project-config";
 
 const CLOSED_PORT_URL = "redis://127.0.0.1:26391";
 const PENDING_WINDOW_MS = 200;
@@ -46,7 +47,7 @@ describe("Client errors", () => {
   afterEach(async () => {
     logListener.unregister(collect);
     await stop();
-    construct({ useMock: true });
+    construct(projectConfig);
     await start();
   });
 
@@ -83,7 +84,7 @@ describe("Client errors", () => {
 
     assert.strictEqual(await settlesWithin(next, PENDING_WINDOW_MS), false);
 
-    construct({ useMock: true });
+    construct(projectConfig);
     await start();
     const served = await next;
     assert.notStrictEqual(served, stopped);
