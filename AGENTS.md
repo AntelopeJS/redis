@@ -5,7 +5,7 @@ The ioredis implementation of `@antelopejs/interface-redis` and `@antelopejs/int
 ## Layout
 
 - `src/index.ts` holds the whole module: the `RedisConfig` type and the lifecycle (`construct`, `start`, `stop`, `destroy`). `useMock: true` serves an in-memory `ioredis-mock` client instead of connecting.
-- `src/test/antelope.test.ts` is the `ajs module test` project (`antelopeJs.test` in `package.json`). It loads this module with `useMock: true` and runs the conformance suites shipped in `dist/tests` of each package listed in `antelopeJs.implements`, together with this repository's own suites in `src/test/`.
+- `src/test/antelope.test.ts` is the `ajs module test` project (`antelopeJs.test` in `package.json`). It loads this module with `projectConfig` of `src/test/project-config.ts`, the Redis at `REDIS_URL` when that variable is set, else `useMock: true`, and runs the conformance suites shipped in `dist/tests` of each package listed in `antelopeJs.implements`, together with this repository's own suites in `src/test/`.
 - `playground/` is a pnpm workspace package that `pnpm dev` runs against `redis://127.0.0.1:6379`.
 
 ## Versioning
@@ -16,8 +16,9 @@ The ioredis implementation of `@antelopejs/interface-redis` and `@antelopejs/int
 
 ## Tests
 
-- `pnpm test` builds `dist` once, then runs `ajs module test .`. It needs no Redis server, so `pnpm run checks` passes offline.
-- `checks` never talks to a real Redis. To exercise the module against one, start Redis on `127.0.0.1:6379` (for example `docker run --rm -p 6379:6379 redis:7`) and run `pnpm dev`.
+- `pnpm test` builds `dist` once, then runs `ajs module test .`. It needs no Redis server.
+- `pnpm run test:redis` runs the same suites on the Redis of `.github/compose.yml` at `redis://localhost:6379`. CI starts that service and runs `test:redis` through `extra-commands` on its Linux legs; the Windows legs start no services and skip it. A suite that reconfigures the module restores it with `construct(projectConfig)`, never `useMock: true`, or the suites after it run on the mock.
+- Locally, `pnpm run checks` ends with `ci:gates`, whose `extra` gate runs `test:redis`: start that Redis first with `docker compose -f .github/compose.yml up -d --wait`. The same Redis serves `pnpm dev`.
 
 <!-- antelopejs-guardrails:start -->
 <!-- Managed by @antelopejs/tooling-configs. `antelopejs-sync` rewrites everything between these markers; write repository-specific guidance outside them. -->

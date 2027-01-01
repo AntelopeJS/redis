@@ -4,6 +4,7 @@ import * as net from "node:net";
 import { GetClient } from "@antelopejs/interface-redis";
 
 import { construct, start, stop } from "../index";
+import { projectConfig } from "./project-config";
 
 const TEST_HOST = "127.0.0.1";
 const UNREACHABLE_URL = `redis://${TEST_HOST}:26392`;
@@ -30,7 +31,7 @@ function resp3Reply(request: Buffer): string {
 describe("The served client", () => {
   afterEach(async () => {
     await stop();
-    construct({ useMock: true });
+    construct(projectConfig);
     await start();
   });
 
